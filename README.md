@@ -2,6 +2,7 @@
 
 **Software Engineer: Backend, Cloud and AI-Powered Applications**
 Mestre, Italy · AWS Certified (Cloud Practitioner, AI Practitioner)
+<img src="https://media.licdn.com/dms/image/v2/D4E16AQF1MKOYubFH3A/profile-displaybackgroundimage-shrink_200_800/B4EZ6T13.4HoAU-/0/1780596834559?e=1798070400&v=beta&t=5vlJXMyO68QsnEwdW7Zmf7N3NWBPItMLDBkSWBtdW48" />
 
 [LinkedIn](https://linkedin.com/in/yareddebela) · [Email](mailto:yared.debela.ayele@gmail.com) · [GitHub Repositories](https://github.com/yared-ayele-debela?tab=repositories)
 
@@ -38,6 +39,7 @@ Currently completing an MSc in Computer Science and Technology at Ca' Foscari Un
   </a>
   <a href="https://www.credly.com/badges/5482330d-8d84-44ca-b4b9-7e4517732586/linked_in_profile">
     <img src="https://img.shields.io/badge/AWS-AI%20Practitioner-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" />
+        
   </a>
 </p>
 
