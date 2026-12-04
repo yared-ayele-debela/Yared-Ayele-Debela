@@ -6,7 +6,6 @@ Mestre, Italy · AWS Certified (Cloud Practitioner, AI Practitioner)
 [LinkedIn](https://linkedin.com/in/yareddebela) · [Email](mailto:yared.debela.ayele@gmail.com) · [GitHub Repositories](https://github.com/yared-ayele-debela?tab=repositories)
 
 ---
-<img src="https://media.licdn.com/dms/image/v2/D4E16AQF1MKOYubFH3A/profile-displaybackgroundimage-shrink_200_800/B4EZ6T13.4HoAU-/0/1780596834559?e=1798070400&v=beta&t=5vlJXMyO68QsnEwdW7Zmf7N3NWBPItMLDBkSWBtdW48" width=100% />
 
 ## About
 
