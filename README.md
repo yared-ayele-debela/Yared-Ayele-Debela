@@ -79,17 +79,18 @@ At Afroel Technology I built full-stack production business systems and payment 
 
 ---
 
-## 🚀 Featured Projects
 
+## 🚀 Featured Projects
+ 
 | Project | Description | Stack |
 |---|---|---|
 | 🏠 **[Real Estate Platform](https://github.com/yared-ayele-debela/Zillow-Clone-Real-Estate-Platform)** | API-first marketplace with property search, geolocation, payments, real-time messaging and multi-role dashboards (buyers, agents, admins). | Laravel 12, React, MySQL, Mapbox, Stripe, Reverb |
-| 🏨 **[Hotel Booking](https://github.com/yared-ayele-debela/Hotel-Booking)** | Production-ready multi-vendor booking platform where hotels manage properties, availability and reservations, with an admin dashboard. | Laravel, Blade, React |
+| 🚛 **[Waygrid Fleet & Logistics OS](https://github.com/yared-ayele-debela/waygrid-fleet-logistics-os)** | Full-stack fleet and logistics platform covering vehicles, drivers, shipments, dispatch, load planning, live tracking, maintenance, fuel and reports. Includes a public landing page, a role-based React dashboard, a versioned REST API and real-time updates. | Laravel 11, React 18, TypeScript, MySQL, Sanctum, Reverb |
 | ⚽ **[Soccer Tournament Management](https://github.com/yared-ayele-debela/Soccer-Tournament-Management)** | The same domain built twice, as a monolith and as microservices, to compare deployment, scaling and maintainability trade-offs. | PHP, Laravel, Microservices |
 | ❓ **[Quiz App](https://github.com/yared-ayele-debela/Quiz-App)** | Microservices quiz application with service discovery, an API gateway and distributed communication. | Java, Spring Boot |
 
-More: [AI Projects Collection](https://github.com/yared-ayele-debela/AI-Projects-Collection) (Next.js, Python, ML experiments) · [SafeCity Crime Reporting](https://github.com/yared-ayele-debela/SafeCity-Crime-Reporting-System) (PHP, MySQL, JavaScript)
 
+More: [AI Projects Collection](https://github.com/yared-ayele-debela/AI-Projects-Collection) (Next.js, Python, ML experiments)
 ### 📦 Open-source Laravel packages
 
 Published on Packagist:
