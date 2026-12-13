@@ -10,9 +10,9 @@
 
 </div>
 
-I'm a software engineer with 2+ years of professional experience building production systems: ERP, multi-vendor e-commerce, hospital and delivery management, and payment integrations (Chapa, Telebirr, CBEBirr). I like taking a business requirement through the whole stack, from database design and APIs to the frontend and the deployment.
+I'm a software engineer with 2+ years of professional experience building production systems: ERP, multi-vendor e-commerce, hospital and delivery management, and payment integrations. I like taking a business requirement through the whole stack, from database design and APIs to the frontend and the deployment.
 
-Much of that work was for businesses in Ethiopia. I'm now completing an MSc in Computer Science and Technology in Venice, with a career focus on **AI engineering**.
+I'm now completing an MSc in Computer Science and Technology in Venice, with a career focus on **AI engineering**.
 
 ## Commits, streaks and progress
 
@@ -38,8 +38,6 @@ Much of that work was for businesses in Ethiopia. I'm now completing an MSc in C
 | ⚽ **[Soccer Tournament Management](https://github.com/yared-ayele-debela/Soccer-Tournament-Management)** | The same domain built twice, as a monolith and as microservices, to compare deployment, scaling and maintainability trade-offs. | PHP, Laravel, Microservices |
 | ❓ **[Quiz App](https://github.com/yared-ayele-debela/Quiz-App)** | Microservices quiz application with service discovery, an API gateway and distributed communication. | Java, Spring Boot |
 
-More: [AI Projects Collection](https://github.com/yared-ayele-debela/AI-Projects-Collection) (Next.js, Python, ML experiments)
-
 ## Open-source Laravel packages
 
 Published on Packagist:
@@ -54,17 +52,20 @@ Published on Packagist:
 
 ## Experience
 
-| Role | Company | Period |
-|---|---|---|
-| **Software Engineer** | Afroel Technology, Addis Ababa | Feb 2024 – Dec 2025 |
-| **Software Engineer (part-time)** | Seven Group, Adama | May 2023 – Dec 2023 |
+### Software Engineer
+**Afroel Technology** | Addis Ababa, Ethiopia  
+*February 2024 – December 2025*
 
-At Afroel Technology I built full-stack production business systems and payment integrations: ERP, multi-vendor e-commerce, hospital and delivery management.
+- Developed full-stack web applications using PHP, Laravel, React.js, and MySQL.
+- Worked with REST APIs, JavaScript, Bootstrap, and Git.
 
-| Area | What I did | Result |
-|---|---|---|
-| ⚡ **Performance** | Diagnosed a multi-function platform that slowed down under campaign traffic. Added Redis caching, optimized queries, and reworked per-user "recently viewed" storage. | Load times cut from **~6–9 s to under 1 s** |
-| 📈 **Search** | Optimized product search and filtering in a production ERP once it passed 15K records, using query optimization and caching. | Fast search and filtering at that scale |
+### Software Engineer (Part-time)
+**Seven Group** | Adama, Ethiopia  
+*May 2023 – December 2023*
+
+- Built and maintained web applications using PHP, Laravel, JavaScript, and MySQL.
+- Worked on frontend development, backend logic, and API integration.
+
 
 ## Tech stack
 
@@ -101,12 +102,6 @@ At Afroel Technology I built full-stack production business systems and payment 
 - [Associate Python Developer](https://www.datacamp.com/certificate/PDEVA0012304409862)
 - [AI Fundamentals](https://www.datacamp.com/completed/statement-of-accomplishment/track/edf4dc3bdb43f71c5e837378c58e4300d1a2734d?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa)
 
-## Education
-
-| Degree | Institution | Period |
-|---|---|---|
-| **MSc, Computer Science and Technology** | Ca' Foscari University of Venice | In progress |
-| **BSc, Computer Science** | Harambee University | 2023 |
 
 ## Say hello
 
