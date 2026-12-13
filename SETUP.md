@@ -1,8 +1,13 @@
-# Setup (5 minutes)
+# Setup (delete this file once it works)
 
-1. Create a **public** repo named exactly `yared-ayele-debela` (same as your username) and push all these files to it.
-2. In the repo go to **Settings > Actions > General > Workflow permissions** and choose **Read and write permissions**.
-3. Go to **Actions > Refresh profile charts > Run workflow**. After about 30 seconds `assets/` holds your real charts, and the demo ones are replaced.
-4. Optional, to count private work: create a classic personal access token with the `read:user` scope, add it as a repo secret named `PROFILE_TOKEN`, and run the workflow again.
+1. Create a **public** repo named exactly like your username: `yared-ayele-debela/yared-ayele-debela`.
+2. Copy `README.md`, `scripts/` and `.github/` into it and push to `main`.
+3. Create a token so the cards can count private work:
+   - GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → scope `read:user`.
+   - In your profile settings, make sure "Include private contributions on my profile" is on.
+   - In the repo: Settings → Secrets and variables → Actions → New secret, name `PROFILE_TOKEN`.
+   - Without this secret the cards still build, but with public activity only.
+4. Repo → Actions → "Refresh profile cards" → Run workflow. It creates `assets/*.svg`; until then the images in the README show as broken.
+5. To tweak the look or the text in the hero card, edit the constants at the top of `scripts/build_cards.py` (`NAME`, `TAGLINE`, `CHIPS`, colors) and push. The workflow reruns on its own.
 
-The `assets/*.svg` files in this zip are built from fake demo data. Test locally with `node scripts/build-profile.mjs --demo`.
+Preview locally with fake data: `python scripts/build_cards.py --mock`
