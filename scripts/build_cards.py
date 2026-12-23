@@ -26,7 +26,6 @@ LANG = {"PHP": "#9aa6e6", "JavaScript": "#f1e05a", "TypeScript": "#4c9aff", "Pyt
         "Shell": "#7ee787", "Dart": "#35d3d3", "Other": "#8c7f99"}
 EXTRA = ["#e86fb0", "#6fe3b0", "#d6b3ff", "#ffd36f"]
 FONT = "'Segoe UI','Ubuntu','Helvetica Neue',Arial,sans-serif"
-DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 TODAY = datetime.now(timezone.utc).date()
 
 
@@ -100,8 +99,7 @@ def fetch_repos(user, token):
 
 
 CAL = """query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){createdAt
- contributionsCollection(from:$from,to:$to){totalCommitContributions totalPullRequestContributions
- totalRepositoryContributions restrictedContributionsCount
+ contributionsCollection(from:$from,to:$to){
  contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"""
 
 
@@ -123,10 +121,7 @@ def fetch_contributions(user, token):
             for dd in w["contributionDays"]:
                 days[date.fromisoformat(dd["date"])] = dd["contributionCount"]
         start = end + timedelta(days=1)
-    last = q(TODAY - timedelta(days=364), TODAY)["contributionsCollection"]
-    kinds = [("Commits", last["totalCommitContributions"]), ("Pull requests", last["totalPullRequestContributions"]),
-             ("New repos", last["totalRepositoryContributions"]), ("Private work", last["restrictedContributionsCount"])]
-    return dict(days=days, created=created, kinds=kinds)
+    return dict(days=days, created=created)
 
 
 def mock_contributions():
@@ -138,8 +133,7 @@ def mock_contributions():
             base = 0.9
         days[d] = int(random.expovariate(1 / (3 if base < .5 else 9))) if random.random() < base else 0
         d += timedelta(days=1)
-    return dict(days=days, created=date(2022, 1, 1),
-                kinds=[("Commits", 190), ("Pull requests", 29), ("New repos", 38), ("Private work", 2328)])
+    return dict(days=days, created=date(2022, 1, 1))
 
 
 def mock_repos():
@@ -303,31 +297,6 @@ def monthly(days, created):
     return svg(W, 324, body, f"Contributions per month, peak {n(top)} in {months[pi]:%B %Y}", defs)
 
 
-def rhythm(days, kinds):
-    last = {d: c for d, c in days.items() if d > TODAY - timedelta(days=365)}
-    wk = [0] * 7
-    for d, c in last.items():
-        wk[(d.weekday() + 1) % 7] += c
-    best = wk.index(max(wk))
-    body = t(40, 50, f"Busiest on {DAYS[best]}s", 22, weight=700) + t(40, 72, "Contributions by weekday, last year", 12.5, C["muted"])
-    bw, gap, base, hmax = 38, 14, 236, 122
-    for i, v in enumerate(wk):
-        x, hh = 46 + i * (bw + gap), max(4, v / max(wk) * hmax)
-        body += (f'<rect x="{x}" y="{base - hh:.1f}" width="{bw}" height="{hh:.1f}" rx="6" '
-                 f'fill="{C["accent"] if i == best else C["bar"]}"/>'
-                 + t(x + bw / 2, base - hh - 8, n(v), 11.5, C["text"], 700, "middle")
-                 + t(x + bw / 2, base + 20, DAYS[i][:3], 11.5, C["muted"], 400, "middle"))
-    body += t(520, 50, "What the year was made of", 22, weight=700) + t(520, 72, "Contributions by type, last year", 12.5, C["muted"])
-    mx = max(v for _, v in kinds) or 1
-    for i, (label, v) in enumerate(kinds):
-        y = 122 + i * 40
-        bwid = max(5, v / mx * 150)
-        body += (t(628, y + 4, label, 12.5, C["muted"], 400, "end")
-                 + f'<rect x="642" y="{y - 11}" width="{bwid:.1f}" height="22" rx="6" fill="{C["accent"] if v == mx else C["bar"]}"/>'
-                 + t(642 + bwid + 10, y + 4, n(v), 12.5, C["text"], 700))
-    return svg(W, 280, body, f"Busiest weekday: {DAYS[best]}. Contributions by type in the last year.")
-
-
 def swarm(items, x0, x1, t0, t1, ymid):
     placed = []
     for it in sorted(items, key=lambda i: i["date"]):
@@ -371,7 +340,7 @@ def shape(repos):
     body += t(cx + (14 if a == "end" else 0), 122, f"{cnt} repos in {date(py_, pm, 1):%B %Y}", 12, C["text"], 700, a)
     star = max(items, key=lambda i: i["stars"])
     if star["stars"] > 0:
-        lx_, ly_ = star["x"] - 70, ybase - 14
+        lx_, ly_ = max(star["x"] - 70, 300), ybase - 14
         body += (f'<line x1="{star["x"]:.1f}" y1="{star["y"] + star["r"]:.1f}" x2="{lx_ + 56:.1f}" y2="{ly_ - 10}" stroke="{C["muted"]}" stroke-width=".8"/>'
                  + t(lx_ + 56, ly_ + 2, f'{star["name"]} · {star["stars"]} star' + ("s" if star["stars"] != 1 else ""), 11.5, C["text"], 400, "end"))
     return svg(W, 300, body, f"{len(rs)} public repositories by creation date and language")
@@ -415,7 +384,7 @@ def main():
     data = mock_contributions() if a.mock else fetch_contributions(USER, token)
     OUT.mkdir(exist_ok=True)
     cards = dict(hero=hero(repos), stats=stats(data["days"]), monthly=monthly(data["days"], data["created"]),
-                 rhythm=rhythm(data["days"], data["kinds"]), shape=shape(repos), numbers=numbers(repos, data["created"]))
+                 shape=shape(repos), numbers=numbers(repos, data["created"]))
     for name, s in cards.items():
         (OUT / f"{name}.svg").write_text(s, encoding="utf-8")
     print("wrote", ", ".join(f"{k}.svg" for k in cards))
