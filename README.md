@@ -19,7 +19,6 @@ I'm now completing an MSc in Computer Science and Technology in Venice, with a c
 <img src="assets/stats.svg" alt="Contribution streaks and heatmap for the last year" width="100%">
 <img src="assets/monthly.svg" alt="Contributions per month since the account started" width="100%">
 
-<img src="assets/shape.svg" alt="Every public repository by creation date and main language" width="100%">
 <img src="assets/numbers.svg" alt="Repository, star and language totals" width="100%">
 
 <sub>Cards are drawn by a small Python script from my GitHub activity and refreshed every day with GitHub Actions.</sub>
